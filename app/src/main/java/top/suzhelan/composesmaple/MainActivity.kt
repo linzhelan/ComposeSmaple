@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import top.suzhelan.composesmaple.ui.MainScreen
 import top.suzhelan.composesmaple.ui.theme.ComposeSmapleTheme
 
 class MainActivity : ComponentActivity() {
@@ -27,7 +28,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ComposeSmapleTheme {
-                ComposeSmapleApp()
+                MainScreen()
             }
         }
     }
