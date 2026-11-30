@@ -21,6 +21,7 @@ data object HomeKey : NavKey
 @Serializable
 data class SettingKey(val title: String) : NavKey
 
+
 @Composable
 fun MainScreen() {
     val backStack = rememberNavBackStack(HomeKey)
@@ -32,39 +33,35 @@ fun MainScreen() {
     ) {
         NavDisplay(
             backStack = backStack,
-            onBack = {
-                backStack.removeLastOrNull()
-            },
-            // 普通前进
+            onBack = navigator::popBackStack,
+            // 普通前进动画
             transitionSpec = {
                 slideInHorizontally(
                     initialOffsetX = { it },
-                    animationSpec = tween(300)
+                    animationSpec = tween(350)
                 ) togetherWith slideOutHorizontally(
-                    targetOffsetX = { -it },
-                    animationSpec = tween(300)
+                    targetOffsetX = { -it / 4 },
+                    animationSpec = tween(350)
                 )
             },
-
-            // 普通返回
+            // 普通返回动画
             popTransitionSpec = {
                 slideInHorizontally(
-                    initialOffsetX = { -it },
-                    animationSpec = tween(300)
+                    initialOffsetX = { -it / 4 },
+                    animationSpec = tween(350)
                 ) togetherWith slideOutHorizontally(
                     targetOffsetX = { it },
-                    animationSpec = tween(300)
+                    animationSpec = tween(350)
                 )
             },
-
-            // 预测性返回
-            predictivePopTransitionSpec = { _ ->
+            // 预测性返回动画
+            predictivePopTransitionSpec = {
                 slideInHorizontally(
-                    initialOffsetX = { -it },
-                    animationSpec = tween(300)
+                    initialOffsetX = { -it / 4 },
+                    animationSpec = tween(350)
                 ) togetherWith slideOutHorizontally(
                     targetOffsetX = { it },
-                    animationSpec = tween(300)
+                    animationSpec = tween(350)
                 )
             },
             entryProvider = entryProvider {
